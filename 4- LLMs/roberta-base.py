@@ -33,8 +33,8 @@ dataset_train, dataset_test = train_test_split(
 
 # Convertir a formato Dataset de HuggingFace
 # (el Trainer solo acepta este formato, no DataFrames de pandas)
-dataset_train = Dataset.from_pandas(data[["text", "labels"]])
-dataset_test = Dataset.from_pandas(data[["text", "labels"]])
+dataset_train = Dataset.from_pandas(dataset_train[["text", "labels"]], preserve_index=False)
+dataset_test = Dataset.from_pandas(dataset_test[["text", "labels"]], preserve_index=False)
 
 
 # ============================================================
